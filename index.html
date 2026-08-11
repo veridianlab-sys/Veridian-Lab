@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veridian Lab | Precision Diagnostics for All</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a4047;
+            --primary-dark: #05262a;
+            --accent: #d4af37;
+            --accent-hover: #b89528;
+            --light-bg: #faf8f5;
+            --text: #2c3e50;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            border: 2px solid var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-text h1 {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-call {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-call:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb956;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(10, 64, 71, 0.85), rgba(5, 38, 42, 0.9)), url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1150px;
+            margin: 2rem auto;
+            padding: 0 15px;
+        }
+
+        /* Full Body Package Card */
+        .package-card {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .package-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 10px;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .package-item {
+            background: var(--light-bg);
+            padding: 12px;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Home Visit Banner */
+        .home-visit {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .home-visit-text {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-visit-text i {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        /* Test Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .category-header i {
+            color: var(--accent);
+        }
+
+        .test-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+        }
+
+        .test-item {
+            font-size: 0.9rem;
+            background-color: var(--light-bg);
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .test-item i {
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 3rem 1rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .footer-info p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        .footer-info i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .home-visit {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home-visit-text {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <div class="logo-box">VL</div>
+            <div class="brand-text">
+                <h1>VERIDIAN LAB</h1>
+                <p>Precision Diagnostics for All</p>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <a href="tel:7506914060" class="btn btn-call"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a href="https://wa.me/917506914060?text=Hello%20Veridian%20Lab,%20I%20want%20to%20book%20a%20test." target="_blank" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Your Health, Our Commitment</h2>
+        <p>Precision Diagnostics & Reliable Health Reports</p>
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="filterTests()" placeholder="🔍 Search any test (e.g., CBC, Thyroid, HbA1c)...">
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Full Body Package -->
+        <div class="package-card">
+            <div class="badge">POPULAR</div>
+            <h2 class="package-title"><i class="fa-solid fa-notes-medical"></i> Full Body Profile (61 Tests)</h2>
+            <div class="package-grid">
+                <div class="package-item">Thyroid Profile (3)</div>
+                <div class="package-item">Kidney Profile (6)</div>
+                <div class="package-item">Lipid Profile (8)</div>
+                <div class="package-item">Iron D Profile (3)</div>
+                <div class="package-item">Liver Profile (11)</div>
+                <div class="package-item">Complete Hemogram (28)</div>
+                <div class="package-item">Diabetes Profile (2)</div>
+            </div>
+        </div>
+
+        <!-- Home Visit Banner -->
+        <div class="home-visit">
+            <div class="home-visit-text">
+                <i class="fa-solid fa-house-medical"></i>
+                <div>
+                    <h3>Home Visit Facility Available</h3>
+                    <p>Get your sample collected safely from the comfort of your home.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/917506914060?text=I%20want%20to%20book%20a%20Home%20Visit%20for%20blood%20test." target="_blank" class="btn btn-call"><i class="fa-solid fa-calendar-check"></i> Book Home Visit</a>
+        </div>
+
+        <!-- Category Grid for All Tests -->
+        <h2 style="color: var(--primary); margin-bottom: 1.5rem;"><i class="fa-solid fa-microscope"></i> All Laboratory Tests & Services</h2>
+        
+        <div class="categories-grid" id="categoriesGrid">
+
+            <!-- Haematological -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3>Haematological</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>CBC</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>ESR</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>PS for MP</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Platelet Count</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>BT CT</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Blood Group</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Reticulocyte</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>PT / INR</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Sickling Test</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>HB-Electrophoresis</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>G6PD</li>
+                </ul>
+            </div>
+
+            <!-- Biochemical Test -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-flask"></i>
+                    <h3>Biochemical Tests</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Blood Sugar (F)</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Blood Sugar (PP)</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Creatinine</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Blood Urea</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>BUN</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Uric Acid</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Cholesterol</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Triglyceride</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Total Bilirubin</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>SGOT / SGPT</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Alkaline Phosphatase</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Protein & Albumin</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Amylase</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Lipase</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>S. Calcium</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Electrolytes</li>
+                </ul>
+            </div>
+
+            <!-- Serological Test -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-vial-circle-check"></i>
+                    <h3>Serological Tests</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Widal Test</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>VDRL Test</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>HBsAg</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>HIV I & II</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>RA Test</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>CRP Test</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>ASO Test / Titre</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Anti-HCV</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Toxo-IgG & IgM</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Torch-G</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>TB-Gold</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>HLAB-27</li>
+                </ul>
+            </div>
+
+            <!-- Special Tests -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-dna"></i>
+                    <h3>Special Tests</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>T3 / T4 / TSH</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>FSH / LH / Prolactin</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>E2 Level</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>CA-125</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Beta HCG</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Dengue NS1</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>ANA</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Glyco Hb (HbA1c)</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>PSA</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Malarial Antigen</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Dengue IgG/IgM</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>FNAC</li>
+                </ul>
+            </div>
+
+            <!-- Diabetic & Profiles -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>Profiles & Panels</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Diabetic Profile</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Lipid Profile</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Liver Function</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Kidney Function</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Cardiac Profile</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>ANC Profile</li>
+                </ul>
+            </div>
+
+            <!-- Urine, Stool & Culture -->
+            <div class="category-card">
+                <div class="category-header">
+                    <i class="fa-solid fa-vial-virus"></i>
+                    <h3>Urine, Stool & Culture</h3>
+                </div>
+                <ul class="test-list">
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Urine Routine (RUA)</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Pregnancy (UPT)</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Routine Stool</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Stool Culture</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Urine Culture</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Sputum Culture</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Sputum AFB</li>
+                    <li class="test-item"><i class="fa-solid fa-circle"></i>Mantoux Test</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3>VERIDIAN LAB</h3>
+                <p><i class="fa-solid fa-quote-left"></i> Precision Diagnostics for All</p>
+                <p>High-quality diagnostic solutions with accurate and fast reporting.</p>
+            </div>
+            <div class="footer-info">
+                <h3>Contact Info</h3>
+                <p><i class="fa-solid fa-phone"></i> <a href="tel:7506914060" style="color: #d1d5db; text-decoration: none;">+91 7506914060</a></p>
+                <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/917506914060" style="color: #d1d5db; text-decoration: none;">+91 7506914060</a></p>
+            </div>
+            <div class="footer-info">
+                <h3>Lab Address</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Bhori Chawl, 18. No., Ground Floor,</p>
+                <p>Opposite Baraf Compound, M.T. Ansari Marg,</p>
+                <p>Arab Lane, Grant Road, Mumbai - 400 008</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Veridian Lab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Live Search Script -->
+    <script>
+        function filterTests() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.getElementsByClassName('test-item');
+
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].innerText.toLowerCase();
+                if (text.includes(input)) {
+                    items[i].style.display = "flex";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
